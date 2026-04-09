@@ -11,6 +11,10 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
+@app.get("/")
+def root():
+    return {"message": "Server is working"}
+
 auth.handle_errors(app)
 
 app.add_middleware(
